@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}New Booking - Tony's Apartelle{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 960px;">
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4 p-md-5">
+            <h1 class="h3 mb-4">Module 5: New Booking</h1>
+            
+            <form action="{{ url_for('new_booking_form') }}" method="POST">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h3 class="h5 mb-3 text-primary">Guest & Booking Details</h3>
+                        
+                        <div class="mb-3">
+                            <label for="guestName" class="form-label">Guest Name</label>
+                            <input type="text" class="form-control" id="guestName" name="guest_name" placeholder="Guest's full name">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="contactNumber" class="form-label">Contact Number</label>
+                            <input type="tel" class="form-control" id="contactNumber" name="contact_number" placeholder="Contact phone number">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="emailAddress" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="emailAddress" name="email_address" placeholder="Email address">
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="guestsAdult" class="form-label">Guests (Adult)</label>
+                                <input type="number" class="form-control" id="guestsAdult" name="guests_adult" value="1" min="1">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="guestsChild" class="form-label">Guests (Child)</label>
+                                <input type="number" class="form-control" id="guestsChild" name="guests_child" value="0" min="0">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="checkInDate" class="form-label">Check-in Date</label>
+                                <input type="date" class="form-control" id="checkInDate" name="check_in_date">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="checkOutDate" class="form-label">Check-out Date</label>
+                                <input type="date" class="form-control" id="checkOutDate" name="check_out_date">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+                        <h3 class="h5 mb-3 text-primary">Room & Price</h3>
+
+                        <div class="mb-3">
+                            <label for="bookingType" class="form-label">Booking Type</label>
+                            <select class="form-select" id="bookingType" name="booking_type">
+                                <option>Walk-in</option>
+                                <option>Online</option>
+                                <option>Phone</option>
+                            </select>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-8 mb-3">
+                                <label for="roomType" class="form-label">Room Type Selection</label>
+                                <select class="form-select" id="roomType" name="room_type">
+                                    <option value="single_700">Single (700)</option>
+                                    <option value="double_1000">Double (1000)</option>
+                                    <option value="family_1500">Family (1500)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="numRooms" class="form-label">Number of Rooms</label>
+                                <input type="number" class="form-control" id="numRooms" name="num_rooms" value="1" min="1">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="duration" class="form-label">Duration</label>
+                                <input type="text" class="form-control" id="duration" name="duration" placeholder="e.g., 3 Days" readonly>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="roomPrice" class="form-label">Room Price (Total)</label>
+                                <input type="text" class="form-control" id="roomPrice" name="room_price" placeholder="Auto-calculated" readonly>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="specialRequests" class="form-label">Special Requests</label>
+                            <textarea class="form-control" id="specialRequests" name="special_requests" rows="3" placeholder="e.g., extra bed, quiet room..."></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="bookingStatus" class="form-label">Booking Status</label>
+                            <select class="form-select" id="bookingStatus" name="booking_status">
+                                <option>Confirmed</option>
+                                <option>Pending</option>
+                                <option>Checked-in</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="refNumber" class="form-label">Booking Reference Number</label>
+                            <input type="text" class="form-control" id="refNumber" name="ref_number" placeholder="Auto-generated" readonly>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-muted">Cancellation Policy: Free within 7 days.</span>
+                    <button type="submit" class="btn btn-success btn-lg px-5">Confirm Booking</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

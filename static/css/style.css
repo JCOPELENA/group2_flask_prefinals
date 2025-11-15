@@ -1,0 +1,194 @@
+body {
+    background: linear-gradient(135deg, #fbffc8, #faffe1);
+    font-family: "Montserrat", sans-serif;
+    color: #1a1a1a;
+}
+
+* {
+    transition: 0.25s ease;
+}
+
+@media print {
+    body {
+        background: none !important;
+    }
+
+    .no-print,
+    .no-print * {
+        display: none !important;
+    }
+}
+
+.navbar {
+    border-bottom: 2px solid rgba(255,255,255,0.35);
+    background: rgba(0,0,0,0.35) !important;
+    backdrop-filter: blur(14px);
+}
+
+.navbar-brand {
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    color: white !important;
+}
+
+.nav-link {
+    font-weight: 600;
+    color: white !important;
+}
+
+.nav-link:hover {
+    color: #ffe08c !important;
+    transform: translateY(-2px);
+}
+
+.card {
+    border-radius: 14px !important;
+    background: rgba(255,255,255,0.2) !important;
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.25);
+}
+
+.card-title {
+    font-weight: 700;
+}
+
+.card-footer {
+    background: rgba(0,0,0,0.2);
+    color: white;
+    font-weight: 600;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25) !important;
+}
+
+.form-control, 
+.form-select {
+    border-radius: 10px !important;
+    border: 1.5px solid rgba(255,255,255,0.45);
+    background: rgba(255,255,255,0.65);
+    font-weight: 600;
+}
+
+label {
+    font-weight: 700;
+}
+
+/* ---- BUTTONS (FIXED WHITE ISSUE) ---- */
+.btn {
+    border-radius: 10px !important;
+    font-weight: 700;
+    color: #fff !important;
+    background: #8b6508 !important;
+    border: none !important;
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* Primary Action Buttons */
+.btn-primary,
+#saveChangesBtn {
+    background: #a5740c !important;
+}
+
+.btn-primary:hover,
+#saveChangesBtn:hover {
+    background: #8d630a !important;
+}
+
+/*Info Buttons (Print / PDF) */
+.btn-info,
+#printBtn,
+#downloadPdfBtn {
+    background: #c18f1a !important;
+}
+
+.btn-info:hover,
+#printBtn:hover,
+#downloadPdfBtn:hover {
+    background: #a57714 !important;
+}
+     
+
+/* Delete/Warnings */
+.btn-danger {
+    background: #7a0f0f !important;
+}
+
+.btn-danger:hover {
+    background: #5c0b0b !important;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(255,230,150,0.35) !important;
+}
+
+.table thead th {
+    background: rgba(255,215,130,0.75) !important;
+    backdrop-filter: blur(6px);
+    font-weight: 700;
+    color: #5e4200;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: rgba(255,235,170,0.5);
+}
+
+.table-bordered td,
+.table-bordered th {
+    border-color: rgba(255,245,200,0.7);
+}
+
+.alert {
+    border-radius: 10px !important;
+    background: rgba(255,255,255,0.4);
+    color: #000;
+}
+
+/* Pop-up confirmation */
+.confirmation-popup {
+    background-color: rgba(40, 25, 0, 0.9);
+    color: #ffe7a0;
+    font-size: 16px;
+    padding: 20px;
+    border-radius: 12px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    font-weight: 700;
+}
+
+.confirmation-popup button {
+    background-color: #c18f1a;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.confirmation-popup button:hover {
+    background-color: #a57714;
+}
+
+.report-container {
+    border: 2px solid rgba(255,235,180,0.7) !important;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+
+.no-print .btn {
+    margin-left: 5px;
+}
+
+.shadow-light {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3) !important;
+}

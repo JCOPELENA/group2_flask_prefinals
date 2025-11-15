@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}Booking Management{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body p-4 p-md-5">
+        <h1 class="h3 mb-4">Add New Booking</h1>
+        
+        <form action="{{ url_for('booking_list') }}" method="POST">
+            <div class="row">
+                <div class="col-md-6">
+                    <h3 class="h5 mb-3 text-primary">Guest & Booking Details</h3>
+                    
+                    <div class="mb-3">
+                        <label for="guestName" class="form-label">Guest Name</label>
+                        <input type="text" class="form-control" id="guestName" name="guest_name" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="contactNumber" class="form-label">Contact Number</label>
+                        <input type="tel" class="form-control" id="contactNumber" name="contact_number" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="emailAddress" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="emailAddress" name="email_address">
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="guestsAdult" class="form-label">Guests (Adult)</label>
+                            <input type="number" class="form-control" id="guestsAdult" name="guests_adult" value="1" min="1" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="guestsChild" class="form-label">Guests (Child)</label>
+                            <input type="number" class="form-control" id="guestsChild" name="guests_child" value="0" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="checkInDate" class="form-label">Check-in Date</label>
+                            <input type="date" class="form-control" id="checkInDate" name="check_in_date" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="checkOutDate" class="form-label">Check-out Date</label>
+                            <input type="date" class="form-control" id="checkOutDate" name="check_out_date" required>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+                    <h3 class="h5 mb-3 text-primary">Room & Price</h3>
+
+                    <div class="mb-3">
+                        <label for="bookingType" class="form-label">Booking Type</label>
+                        <select class="form-select" id="bookingType" name="booking_type" required>
+                            <option>Walk-in</option>
+                            <option>Online</option>
+                            <option>Phone</option>
+                        </select>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            <label for="roomType" class="form-label">Room Type Selection</label>
+                            <select class="form-select" id="roomType" name="room_type" required>
+                                <option value="Single (700)">Single (700)</option>
+                                <option value="Double (1000)">Double (1000)</option>
+                                <option value="Family (1500)">Family (1500)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="numRooms" class="form-label">Number of Rooms</label>
+                            <input type="number" class="form-control" id="numRooms" name="num_rooms" value="1" min="1" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="specialRequests" class="form-label">Special Requests</label>
+                        <textarea class="form-control" id="specialRequests" name="special_requests" rows="2" placeholder="e.g., extra bed..."></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="bookingStatus" class="form-label">Booking Status</label>
+                        <select class="form-select" id="bookingStatus" name="booking_status" required>
+                            <option>Pending</option>
+                            <option>Confirmed</option>
+                            <option>Checked-in</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4">
+            <div class="d-flex justify-content-end">
+                <button type="submit" class="btn btn-success btn-lg px-5">Confirm Booking</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3">Current Bookings</h1>
+    
+    <a href="{{ url_for('booking_report') }}" class="btn btn-info" target="_blank">
+        Print Report
+    </a>
+</div>
+
+{% if not bookings %}
+    <div class="alert alert-info" role="alert">
+        There are no bookings yet. Add one using the form above!
+    </div>
+{% else %}
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Ref #</th>
+                            <th scope="col">Guest Name</th>
+                            <th scope="col">Contact</th>
+                            <th scope="col">Check-in</th>
+                            <th scope="col">Room Type</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Actions</th> </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in bookings %}
+                        <tr>
+                            <td>BKNG-{{ "%04d"|format(booking.id) }}</td>
+                            <td>{{ booking.guest_name }}</td>
+                            <td>{{ booking.contact_number }}</td>
+                            <td>{{ booking.check_in_date.strftime('%Y-%m-%d') }}</td>
+                            <td>{{ booking.room_type }}</td>
+                           <td>
+                            <span class="badge 
+                                {% if booking.booking_status == 'Confirmed' %} bg-success
+                                {% elif booking.booking_status == 'Pending' %} bg-warning text-dark
+                                {% else %} bg-secondary
+                                {% endif %}">
+                                {{ booking.booking_status }}
+                            </span>
+                        </td>
+                        
+                        <td class="text-nowrap">
+                            <a href="{{ url_for('edit_booking', booking_id=booking.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                            
+                            <form action="{{ url_for('delete_booking', booking_id=booking.id) }}" 
+                                  method="POST"
+                                  onsubmit="return confirm('Are you sure you want to delete this booking?');" 
+                                  style="display: inline;">
+                                
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

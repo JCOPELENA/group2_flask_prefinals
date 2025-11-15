@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Room Status Dashboard{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-4">Room Status Dashboard</h1>
+
+<div class="d-flex flex-wrap gap-3">
+
+    <div class="card shadow-sm border-success" style="width: 18rem;">
+        <div class="card-body">
+            <h5 class="card-title">Room A</h5>
+            <p class="card-text text-muted">Semi-furnished</p>
+        </div>
+        <div class="card-footer bg-success text-white fw-bold border-0">
+            Vacant
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-danger" style="width: 18rem;">
+        <div class="card-body">
+            <h5 class="card-title">Room B</h5>
+            <p class="card-text text-muted">Semi-furnished</p>
+        </div>
+        <div class="card-footer bg-danger text-white fw-bold border-0">
+            Occupied
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-warning" style="width: 18rem;">
+        <div class="card-body">
+            <h5 class="card-title">Room 1</h5>
+            <p class="card-text text-muted">Single Room</p>
+        </div>
+        <div class="card-footer bg-warning text-dark fw-bold border-0">
+            Maintenance
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-info" style="width: 18rem;">
+        <div class="card-body">
+            <h5 class="card-title">Room 2</h5>
+            <p class="card-text text-muted">Deluxe Room</p>
+        </div>
+        <div class="card-footer bg-info text-white fw-bold border-0">
+            Reserved
+        </div>
+    </div>
+    
+    <div class="card shadow-sm border-success" style="width: 18rem;">
+        <div class="card-body">
+            <h5 class="card-title">Room 3</h5>
+            <p class="card-text text-muted">Family Room</p>
+        </div>
+        <div class="card-footer bg-success text-white fw-bold border-0">
+            Vacant
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-success" style="width: 18rem;">
+        <div class="card-body">
+            <h5 class="card-title">Room 4</h5>
+            <p class="card-text text-muted">Single Room</p>
+        </div>
+        <div class="card-footer bg-success text-white fw-bold border-0">
+            Vacant
+        </div>
+    </div>
+
+</div>
+{% endblock %}

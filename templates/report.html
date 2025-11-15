@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/report_styles.css') }}">
+    <style>
+        /* A little extra styling for the page */
+        body { background-color: #f8f9fa; }
+        .report-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 40px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="report-container">
+        
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <div>
+                <h1 class="h3 mb-0">Booking Report</h1>
+                <p class="text-muted mb-0">Tony's Apartelle</p>
+            </div>
+            <span class="text-muted">Generated on: {{ generated_on }}</span>
+        </div>
+        
+        <hr>
+
+        <div class="table-responsive">
+            <table class="table table-bordered mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Booking Ref</th>
+                        <th>Guest Name</th>
+                        <th>Contact</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Room Type</th>
+                        <th>Rooms</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if not bookings %}
+                    <tr>
+                        <td colspan="8" class="text-center">No bookings to report.</td>
+                    </tr>
+                    {% else %}
+                        {% for booking in bookings %}
+                        <tr>
+                            <td>{{ booking.ref_number }}</td>
+                            <td>{{ booking.guest_name }}</td>
+                            <td>{{ booking.contact_number }}</td>
+                            <td>{{ booking.check_in_date.strftime('%Y-%m-%d') }}</td>
+                            <td>{{ booking.check_out_date.strftime('%Y-%m-%d') }}</td>
+                            <td>{{ booking.room_type }}</td>
+                            <td>{{ booking.num_rooms }}</td>
+                            <td>{{ booking.booking_status }}</td>
+                        </tr>
+                        {% endfor %}
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <span class="fw-bold">Total Bookings: {{ total_bookings }}</span>
+            
+            <div class="no-print">
+                <a href="{{ url_for('report_download') }}" class="btn btn-success">
+                    Download PDF
+                </a>
+                <button onclick="window.print();" class="btn btn-primary">
+                    Print Report
+                </button>
+                <a href="{{ url_for('booking_list') }}" class="btn btn-secondary">
+                    Back to Bookings
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
